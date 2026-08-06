@@ -13,7 +13,7 @@ const Header = () => {
       
       <div className="header-right">
         <img 
-          src="/racialmaps.png" 
+          src="/favicon.png" 
           alt="RacialMaps Logo" 
           className="header-logo"
           onClick={() => navigate('/mapa')}
