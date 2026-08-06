@@ -7,7 +7,8 @@ const Menu = () => {
     { nombre: 'Mapa', ruta: '/mapa' },
     { nombre: 'Migraciones', ruta: '/migraciones' },
     { nombre: 'Raza', ruta: '/raza' },
-    { nombre: 'Historia', ruta: '/historia' }
+    { nombre: 'Historia', ruta: '/historia' },
+    { nombre: 'Clasificacion', ruta: '/clasificacion' }
   ];
 
   return (

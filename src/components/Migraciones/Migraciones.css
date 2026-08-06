@@ -1,0 +1,46 @@
+.migraciones-container {
+  width: 100%;
+  height: 100%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  background-color: #020617;
+}
+
+.migraciones-wrapper {
+  width: 100%;
+  height: 100%;
+  flex-grow: 1;
+  position: relative;
+}
+
+/* Panel flotante de información del flujo migratorio */
+.migraciones-panel-control {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 1000;
+  background-color: rgba(15, 23, 42, 0.9);
+  border: 1px solid #1e293b;
+  padding: 16px;
+  border-radius: 12px;
+  max-width: 300px;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+  color: #f8fafc;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.migraciones-panel-title {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0 0 8px 0;
+  color: #38bdf8;
+}
+
+.migraciones-panel-desc {
+  font-size: 0.85rem;
+  color: #94a3b8;
+  margin: 0;
+  line-height: 1.4;
+}

@@ -1,10 +1,16 @@
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
+import { Analytics } from '@vercel/analytics/react';
+import './App.css';
 import Header from './components/Header';
 import Menu from './components/Menu';
 import Mapa from './components/Mapa';
-import './App.css';
+import Raza from './components/Raza';
+import Historia from './components/Historia';
+import Migraciones from './components/Migraciones';
+import Clasificacion from './components/Clasificacion';
+
 
 const App = () => {
   return (
@@ -19,29 +25,26 @@ const App = () => {
           <Menu />
 
           {/* 3. Vistas dinámicas */}
-          <main className="main-content" style={{ marginTop: '110px', padding: '20px' }}>
+          <main className="main-content">
             <Routes>
               <Route path="/" element={<Navigate to="/mapa" replace />} />
               
               <Route path="/mapa" element={<Mapa />} />
               
-              <Route path="/migraciones" element={
-                <div style={{ color: 'white' }}><h2>Módulo de Migraciones</h2><p>En desarrollo...</p></div>
-              } />
+              <Route path="/migraciones" element={<Migraciones />} />
               
-              <Route path="/raza" element={
-                <div style={{ color: 'white' }}><h2>Módulo de Raza</h2><p>En desarrollo...</p></div>
-              } />
+              <Route path="/raza" element={<Raza />} />
               
-              <Route path="/historia" element={
-                <div style={{ color: 'white' }}><h2>Módulo de Historia</h2><p>En desarrollo...</p></div>
-              } />
+              <Route path="/historia" element={<Historia />} />
+
+              <Route path="/clasificacion" element={<Clasificacion />} />
 
               <Route path="*" element={<Navigate to="/mapa" replace />} />
             </Routes>
           </main>
 
         </div>
+        <Analytics />
       </Router>
     </HelmetProvider>
   );

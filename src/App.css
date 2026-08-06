@@ -13,12 +13,15 @@ body, html {
   flex-direction: column;
 }
 
-/* Deja el espacio exacto arriba para que el contenido no se tape con el Header (60px) y el Menu (45px) */
+/* Contenedor del contenido principal */
 .main-content {
-  margin-top: 105px; 
-  flex-grow: 1;
+  margin-top: 105px; /* Header (60px) + Menu (45px) */
+  height: calc(100vh - 105px); /* Alto exacto disponible en pantalla */
   padding: 24px;
   box-sizing: border-box;
+  overflow-y: auto; /* El scroll solo aparecerá si el hijo supera el alto */
+  display: flex;
+  flex-direction: column;
 }
 
 .placeholder-view {
