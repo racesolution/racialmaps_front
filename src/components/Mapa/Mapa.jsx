@@ -34,7 +34,7 @@ const Mapa = () => {
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState(null);
   const [puntoSeleccionado, setPuntoSeleccionado] = useState(null);
-  const [zoomActual, setZoomActual] = useState(4); // Zoom inicial
+  const [zoomActual, setZoomActual] = useState(4);
 
   useEffect(() => {
     const obtenerDatosCSV = async () => {
@@ -75,7 +75,6 @@ const Mapa = () => {
             const relRoja = parseFloat(columnas[idxRoja]) || 0;
             const relAmarilla = parseFloat(columnas[idxAmarilla]) || 0;
 
-            // Almacenamos la info de la ciudad junto con cuántos puntos le tocan a cada raza
             ciudadesCargadas.push({
               id: index,
               coordenadas: [lat, lng],
@@ -102,15 +101,10 @@ const Mapa = () => {
     obtenerDatosCSV();
   }, []);
 
-  // useMemo recalcula automáticamente las posiciones físicas de los puntos CADA VEZ que el zoom cambia
   const puntosDispersos = useMemo(() => {
     if (ciudades.length === 0) return [];
 
     const todosLosPuntos = [];
-    
-    // FÓRMULA DINÁMICA: Ajusta el radio según el nivel de zoom.
-    // Zoom out (ej. 4): Math.pow(4, 1.8) ≈ 12. 600 / 12 = 50km de radio (puntos muy separados).
-    // Zoom in (ej. 10): Math.pow(10, 1.8) ≈ 63. 600 / 63 = 9.5km de radio (puntos juntitos marcando la ciudad).
     const radioMaximoKm = Math.max(2, 1000 / Math.pow(zoomActual, 1.5));
 
     ciudades.forEach((ciudad) => {
@@ -131,7 +125,7 @@ const Mapa = () => {
             ciudad.coordenadas[1], 
             indicePunto, 
             totalPuntosCiudad, 
-            radioMaximoKm // Pasamos el radio dinámico calculado
+            radioMaximoKm
           ); 
           
           todosLosPuntos.push({
@@ -147,7 +141,7 @@ const Mapa = () => {
     });
 
     return todosLosPuntos;
-  }, [ciudades, zoomActual]); // Solo recalcula si cargan las ciudades o si cambia el zoom
+  }, [ciudades, zoomActual]);
 
   if (cargando) return <div className="loading-view">Cargando mapa...</div>;
   if (error) return <div className="error-view">Error: {error}</div>;
@@ -161,14 +155,13 @@ const Mapa = () => {
           center={centroInicial} 
           zoom={4} 
           preferCanvas={true} 
-          style={{ height: '100%', width: '100%', background: '#020617' }}
+          style={{ height: '100%', width: '100%', background: '#0f172a' }}
         >
-          {/* El rastreador actualiza el estado de react cuando el usuario hace zoom */}
           <RastreadorZoom setZoomActual={setZoomActual} />
 
           <TileLayer
-            url="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
-            attribution='&copy; <a href="https://carto.com/">CARTO</a>'
+            url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+            attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
           />
           
           {puntosDispersos.map((punto) => (
@@ -179,8 +172,8 @@ const Mapa = () => {
               pathOptions={{
                 color: punto.color,
                 fillColor: punto.color,
-                fillOpacity: 0.8,
-                weight: 0 // Ponlo en 0 si quieres quitar el borde para que se vea más limpio
+                fillOpacity: 0.85,
+                weight: 0
               }}
               eventHandlers={{
                 click: () => setPuntoSeleccionado(punto.ciudadRef),

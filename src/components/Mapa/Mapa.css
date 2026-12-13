@@ -2,7 +2,7 @@
 .mapa-wrapper {
   width: 100%;
   height: 100%;
-  min-height: calc(100vh - 105px); /* O un valor fijo como 600px para probar */
+  min-height: calc(100vh - 105px);
   flex-grow: 1;
   position: relative;
 }
@@ -15,4 +15,9 @@
   background-color: #020617 !important;
   outline: none;
   z-index: 1; /* Mantiene el mapa por debajo del Modal */
+}
+
+/* Invierte y ajusta el tono de las teselas de OpenStreetMap para lograr un modo oscuro */
+.leaflet-tile-pane {
+  filter: invert(100%) hue-rotate(180deg) brightness(88%) contrast(105%);
 }
